@@ -62,4 +62,4 @@ npm run build
 
 ## License
 
-No explicit open-source license file has been selected for this repository yet. Add a `LICENSE` file before redistributing or accepting external contributions.
+This project is licensed under the [MIT License](LICENSE).
