@@ -1,9 +1,12 @@
 import { ClassicalMechanicsWorkspace } from './components/ClassicalMechanicsWorkspace';
+import { CosmologyWorkspace } from './components/CosmologyWorkspace';
 import { ElectromagnetismWorkspace } from './components/ElectromagnetismWorkspace';
+import { GravitationalWavesWorkspace } from './components/GravitationalWavesWorkspace';
 import { HelpIntegrityModal } from './components/HelpIntegrityModal';
 import { HiggsFieldWorkspace } from './components/HiggsFieldWorkspace';
 import { LaboratoryExplorer } from './components/LaboratoryExplorer';
 import { ParticlePhysicsWorkspace } from './components/ParticlePhysicsWorkspace';
+import { PhysicsSandboxWorkspace } from './components/PhysicsSandboxWorkspace';
 import { QuantumDoubleSlitWorkspace } from './components/QuantumDoubleSlitWorkspace';
 import { QuantumFieldsWorkspace } from './components/QuantumFieldsWorkspace';
 import { QuantumHarmonicWorkspace } from './components/QuantumHarmonicWorkspace';
@@ -36,7 +39,13 @@ export function App() {
           aria-label="Visualization Workspace"
           className="relative flex min-w-0 flex-1 flex-col overflow-hidden"
         >
-          {activeModuleId === 'quantum-fields' ? (
+          {activeModuleId === 'gravitational-waves' ? (
+            <GravitationalWavesWorkspace />
+          ) : activeModuleId === 'cosmology' ? (
+            <CosmologyWorkspace />
+          ) : activeModuleId === 'physics-sandbox' ? (
+            <PhysicsSandboxWorkspace />
+          ) : activeModuleId === 'quantum-fields' ? (
             <QuantumFieldsWorkspace />
           ) : activeModuleId === 'higgs-field' ? (
             <HiggsFieldWorkspace />

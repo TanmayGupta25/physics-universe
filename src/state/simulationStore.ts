@@ -6,8 +6,11 @@ import {
 } from '../simulation/registry';
 import type { ParameterValue, ParameterValues } from '../simulation/types';
 import { useClassicalMechanicsStore } from './classicalMechanicsStore';
+import { useCosmologyStore } from './cosmologyStore';
 import { useElectromagnetismStore } from './electromagnetismStore';
+import { useGravitationalWavesStore } from './gravitationalWavesStore';
 import { useGravityStore } from './gravityStore';
+import { usePhysicsSandboxStore } from './physicsSandboxStore';
 import { useQuantumInfoStore } from './quantumInfoStore';
 import { useQuantumEntanglementStore } from './quantumEntanglementStore';
 import { useQuantumDensityStore } from './quantumDensityStore';
@@ -140,6 +143,12 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => ({
       useClassicalMechanicsStore.getState().resetClassical();
     } else if (activeModuleId === 'electromagnetism') {
       useElectromagnetismStore.getState().resetEm();
+    } else if (activeModuleId === 'gravitational-waves') {
+      useGravitationalWavesStore.getState().resetGravitationalWaves();
+    } else if (activeModuleId === 'cosmology') {
+      useCosmologyStore.getState().resetCosmology();
+    } else if (activeModuleId === 'physics-sandbox') {
+      usePhysicsSandboxStore.getState().resetSandbox();
     }
     set((state) => ({
       simulationTime: 0,

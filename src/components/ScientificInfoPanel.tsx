@@ -6,10 +6,13 @@ import type { ScientificClassification } from '../simulation/types';
 import { useQuantumStore } from '../state/quantumStore';
 import { useSimulationStore } from '../state/simulationStore';
 import { ClassicalMechanicsDiagnostics } from './ClassicalMechanicsDiagnostics';
+import { CosmologyDiagnostics } from './CosmologyDiagnostics';
 import { ElectromagnetismDiagnostics } from './ElectromagnetismDiagnostics';
+import { GravitationalWavesDiagnostics } from './GravitationalWavesDiagnostics';
 import { GravityDiagnosticsSection } from './GravityDiagnosticsSection';
 import { GravityTeachingPanel } from './GravityTeachingPanel';
 import { MathFormula } from './MathFormula';
+import { PhysicsSandboxDiagnostics } from './PhysicsSandboxDiagnostics';
 import { QuantumDiagnosticsSection } from './QuantumDiagnosticsSection';
 import { QuantumDoubleSlitDiagnostics } from './QuantumDoubleSlitDiagnostics';
 import { QuantumDoubleSlitTeachingPanel } from './QuantumDoubleSlitTeachingPanel';
@@ -165,6 +168,21 @@ export function ScientificInfoPanel() {
         {/* Electromagnetism Diagnostics */}
         {activeModule.id === 'electromagnetism' && (
           <ElectromagnetismDiagnostics />
+        )}
+
+        {/* Gravitational Waves Diagnostics */}
+        {activeModule.id === 'gravitational-waves' && (
+          <GravitationalWavesDiagnostics />
+        )}
+
+        {/* Cosmology Diagnostics */}
+        {activeModule.id === 'cosmology' && (
+          <CosmologyDiagnostics />
+        )}
+
+        {/* Physics Sandbox Diagnostics */}
+        {activeModule.id === 'physics-sandbox' && (
+          <PhysicsSandboxDiagnostics />
         )}
 
         {/* Selected 3D Object Inspector (for prototype/other modules) */}
