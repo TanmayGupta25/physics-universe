@@ -1,0 +1,72 @@
+import { HelpIntegrityModal } from './components/HelpIntegrityModal';
+import { LaboratoryExplorer } from './components/LaboratoryExplorer';
+import { QuantumDoubleSlitWorkspace } from './components/QuantumDoubleSlitWorkspace';
+import { QuantumHarmonicWorkspace } from './components/QuantumHarmonicWorkspace';
+import { QuantumInfoWorkspace } from './components/QuantumInfoWorkspace';
+import { QuantumTunnelingWorkspace } from './components/QuantumTunnelingWorkspace';
+import { QuantumWavepacketWorkspace } from './components/QuantumWavepacketWorkspace';
+import { QuantumWellWorkspace } from './components/QuantumWellWorkspace';
+import { ScientificInfoPanel } from './components/ScientificInfoPanel';
+import { SimulationControlBar } from './components/SimulationControlBar';
+import { TopNav } from './components/TopNav';
+import { Viewport3D } from './rendering/Viewport3D';
+import { getModuleById } from './simulation/registry';
+import { useQuantumStore } from './state/quantumStore';
+import { useSimulationStore } from './state/simulationStore';
+
+export function App() {
+  const activeModuleId = useSimulationStore((s) => s.activeModuleId);
+  const quantumExperimentId = useQuantumStore((s) => s.experimentId);
+  const activeModule = getModuleById(activeModuleId);
+
+  return (
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#03050a] text-slate-100">
+      <TopNav />
+
+      <main className="relative flex min-h-0 flex-1 overflow-hidden">
+        <LaboratoryExplorer />
+
+        <section
+          aria-label="Visualization Workspace"
+          className="relative flex min-w-0 flex-1 flex-col overflow-hidden"
+        >
+          {activeModuleId === 'quantum-information' ? (
+            <QuantumInfoWorkspace />
+          ) : activeModuleId === 'quantum-mechanics' ? (
+            quantumExperimentId === 'tunneling-barrier' ? (
+              <QuantumTunnelingWorkspace />
+            ) : quantumExperimentId === 'double-slit' ? (
+              <QuantumDoubleSlitWorkspace />
+            ) : quantumExperimentId === 'wavepacket-tdse' ? (
+              <QuantumWavepacketWorkspace />
+            ) : quantumExperimentId === 'harmonic-oscillator' ? (
+              <QuantumHarmonicWorkspace />
+            ) : (
+              <QuantumWellWorkspace />
+            )
+          ) : (
+            <Viewport3D />
+          )}
+
+          {/* Subtle top-left viewport telemetry / prototype notice */}
+          {activeModule?.status === 'prototype' && (
+            <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded border border-amber-500/30 bg-[#060a14]/85 px-2.5 py-1 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              <span className="font-mono text-[10px] tracking-wide text-amber-200/90">
+                VISUAL PROTOTYPE — NOT A RELATIVISTIC GEODESIC SOLVER
+              </span>
+            </div>
+          )}
+
+          <SimulationControlBar />
+        </section>
+
+        <ScientificInfoPanel />
+      </main>
+
+      <HelpIntegrityModal />
+    </div>
+  );
+}
+
+export default App;
