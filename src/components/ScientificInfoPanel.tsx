@@ -5,6 +5,8 @@ import { getModuleById } from '../simulation/registry';
 import type { ScientificClassification } from '../simulation/types';
 import { useQuantumStore } from '../state/quantumStore';
 import { useSimulationStore } from '../state/simulationStore';
+import { ClassicalMechanicsDiagnostics } from './ClassicalMechanicsDiagnostics';
+import { ElectromagnetismDiagnostics } from './ElectromagnetismDiagnostics';
 import { GravityDiagnosticsSection } from './GravityDiagnosticsSection';
 import { GravityTeachingPanel } from './GravityTeachingPanel';
 import { MathFormula } from './MathFormula';
@@ -20,6 +22,7 @@ import { QuantumTunnelingDiagnostics } from './QuantumTunnelingDiagnostics';
 import { QuantumTunnelingTeachingPanel } from './QuantumTunnelingTeachingPanel';
 import { QuantumWavepacketDiagnostics } from './QuantumWavepacketDiagnostics';
 import { QuantumWavepacketTeachingPanel } from './QuantumWavepacketTeachingPanel';
+import { SpecialRelativityDiagnostics } from './SpecialRelativityDiagnostics';
 
 const CLASSIFICATION_STYLES: Record<
   ScientificClassification,
@@ -147,6 +150,21 @@ export function ScientificInfoPanel() {
             <QuantumInfoTeachingPanel />
             <QuantumInfoDiagnostics />
           </>
+        )}
+
+        {/* Special Relativity Diagnostics */}
+        {activeModule.id === 'special-relativity' && (
+          <SpecialRelativityDiagnostics />
+        )}
+
+        {/* Classical Mechanics Diagnostics */}
+        {activeModule.id === 'classical-mechanics' && (
+          <ClassicalMechanicsDiagnostics />
+        )}
+
+        {/* Electromagnetism Diagnostics */}
+        {activeModule.id === 'electromagnetism' && (
+          <ElectromagnetismDiagnostics />
         )}
 
         {/* Selected 3D Object Inspector (for prototype/other modules) */}

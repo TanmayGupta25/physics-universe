@@ -5,12 +5,15 @@ import {
   SIMULATION_MODULES,
 } from '../simulation/registry';
 import type { ParameterValue, ParameterValues } from '../simulation/types';
+import { useClassicalMechanicsStore } from './classicalMechanicsStore';
+import { useElectromagnetismStore } from './electromagnetismStore';
 import { useGravityStore } from './gravityStore';
 import { useQuantumInfoStore } from './quantumInfoStore';
 import { useQuantumEntanglementStore } from './quantumEntanglementStore';
 import { useQuantumDensityStore } from './quantumDensityStore';
 import { useQuantumThreeQubitStore } from './quantumThreeQubitStore';
 import { useQuantumAlgorithmsStore } from './quantumAlgorithmsStore';
+import { useSpecialRelativityStore } from './specialRelativityStore';
 import { useQuantumStore } from './quantumStore';
 
 function detectReducedMotion(): boolean {
@@ -131,6 +134,12 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => ({
       } else {
         useQuantumInfoStore.getState().resetQuantumInfo();
       }
+    } else if (activeModuleId === 'special-relativity') {
+      useSpecialRelativityStore.getState().resetSpecialRelativity();
+    } else if (activeModuleId === 'classical-mechanics') {
+      useClassicalMechanicsStore.getState().resetClassical();
+    } else if (activeModuleId === 'electromagnetism') {
+      useElectromagnetismStore.getState().resetEm();
     }
     set((state) => ({
       simulationTime: 0,

@@ -1,6 +1,11 @@
+import { ClassicalMechanicsWorkspace } from './components/ClassicalMechanicsWorkspace';
+import { ElectromagnetismWorkspace } from './components/ElectromagnetismWorkspace';
 import { HelpIntegrityModal } from './components/HelpIntegrityModal';
+import { HiggsFieldWorkspace } from './components/HiggsFieldWorkspace';
 import { LaboratoryExplorer } from './components/LaboratoryExplorer';
+import { ParticlePhysicsWorkspace } from './components/ParticlePhysicsWorkspace';
 import { QuantumDoubleSlitWorkspace } from './components/QuantumDoubleSlitWorkspace';
+import { QuantumFieldsWorkspace } from './components/QuantumFieldsWorkspace';
 import { QuantumHarmonicWorkspace } from './components/QuantumHarmonicWorkspace';
 import { QuantumInfoWorkspace } from './components/QuantumInfoWorkspace';
 import { QuantumTunnelingWorkspace } from './components/QuantumTunnelingWorkspace';
@@ -8,6 +13,7 @@ import { QuantumWavepacketWorkspace } from './components/QuantumWavepacketWorksp
 import { QuantumWellWorkspace } from './components/QuantumWellWorkspace';
 import { ScientificInfoPanel } from './components/ScientificInfoPanel';
 import { SimulationControlBar } from './components/SimulationControlBar';
+import { SpecialRelativityWorkspace } from './components/SpecialRelativityWorkspace';
 import { TopNav } from './components/TopNav';
 import { Viewport3D } from './rendering/Viewport3D';
 import { getModuleById } from './simulation/registry';
@@ -30,7 +36,19 @@ export function App() {
           aria-label="Visualization Workspace"
           className="relative flex min-w-0 flex-1 flex-col overflow-hidden"
         >
-          {activeModuleId === 'quantum-information' ? (
+          {activeModuleId === 'quantum-fields' ? (
+            <QuantumFieldsWorkspace />
+          ) : activeModuleId === 'higgs-field' ? (
+            <HiggsFieldWorkspace />
+          ) : activeModuleId === 'particle-physics' ? (
+            <ParticlePhysicsWorkspace />
+          ) : activeModuleId === 'electromagnetism' ? (
+            <ElectromagnetismWorkspace />
+          ) : activeModuleId === 'classical-mechanics' ? (
+            <ClassicalMechanicsWorkspace />
+          ) : activeModuleId === 'special-relativity' ? (
+            <SpecialRelativityWorkspace />
+          ) : activeModuleId === 'quantum-information' ? (
             <QuantumInfoWorkspace />
           ) : activeModuleId === 'quantum-mechanics' ? (
             quantumExperimentId === 'tunneling-barrier' ? (

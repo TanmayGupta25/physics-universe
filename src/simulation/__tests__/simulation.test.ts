@@ -52,8 +52,8 @@ describe('Simulation Module Registry', () => {
     const implementedCount = SIMULATION_MODULES.filter(
       (m) => m.status === 'implemented'
     ).length;
-    expect(implementedCount).toBe(3);
-    expect(plannedCount).toBe(9);
+    expect(implementedCount).toBe(9);
+    expect(plannedCount).toBe(3);
   });
 
   it('includes quantum field specifications for QFT and Higgs modules', () => {
