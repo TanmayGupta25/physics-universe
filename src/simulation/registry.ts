@@ -6,11 +6,15 @@ import { blackHoleModule } from './modules/blackHoleModule';
 import { classicalMechanicsModule } from './modules/classicalMechanicsModule';
 import { cosmologyModule } from './modules/cosmologyModule';
 import { electromagnetismModule } from './modules/electromagnetismModule';
+import { gravitationalLensingModule } from './modules/gravitationalLensingModule';
 import { gravitationalWavesModule } from './modules/gravitationalWavesModule';
 import { gravityModule } from './modules/gravityModule';
 import { higgsFieldModule } from './modules/higgsFieldModule';
+import { lhcModule } from './modules/lhcModule';
+import { particleClassificationModule } from './modules/particleClassificationModule';
 import { particlePhysicsModule } from './modules/particlePhysicsModule';
 import { physicsSandboxModule } from './modules/physicsSandboxModule';
+import { quantumComputingModule } from './modules/quantumComputingModule';
 import { quantumFieldsModule } from './modules/quantumFieldsModule';
 import { quantumInfoModule } from './modules/quantumInfoModule';
 import { quantumModule } from './modules/quantumModule';
@@ -30,6 +34,10 @@ export const SIMULATION_MODULES: ReadonlyArray<SimulationModuleDefinition> = [
   gravitationalWavesModule,
   cosmologyModule,
   physicsSandboxModule,
+  lhcModule,
+  quantumComputingModule,
+  gravitationalLensingModule,
+  particleClassificationModule,
 ];
 
 export function getModuleById(id: string): SimulationModuleDefinition | undefined {

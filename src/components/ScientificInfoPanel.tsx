@@ -8,11 +8,15 @@ import { useSimulationStore } from '../state/simulationStore';
 import { ClassicalMechanicsDiagnostics } from './ClassicalMechanicsDiagnostics';
 import { CosmologyDiagnostics } from './CosmologyDiagnostics';
 import { ElectromagnetismDiagnostics } from './ElectromagnetismDiagnostics';
+import { FermionsBosonsDiagnostics } from './FermionsBosonsDiagnostics';
+import { GravitationalLensingDiagnostics } from './GravitationalLensingDiagnostics';
 import { GravitationalWavesDiagnostics } from './GravitationalWavesDiagnostics';
 import { GravityDiagnosticsSection } from './GravityDiagnosticsSection';
 import { GravityTeachingPanel } from './GravityTeachingPanel';
+import { LhcDiagnostics } from './LhcDiagnostics';
 import { MathFormula } from './MathFormula';
 import { PhysicsSandboxDiagnostics } from './PhysicsSandboxDiagnostics';
+import { QuantumComputingDiagnostics } from './QuantumComputingDiagnostics';
 import { QuantumDiagnosticsSection } from './QuantumDiagnosticsSection';
 import { QuantumDoubleSlitDiagnostics } from './QuantumDoubleSlitDiagnostics';
 import { QuantumDoubleSlitTeachingPanel } from './QuantumDoubleSlitTeachingPanel';
@@ -184,6 +188,18 @@ export function ScientificInfoPanel() {
         {activeModule.id === 'physics-sandbox' && (
           <PhysicsSandboxDiagnostics />
         )}
+
+        {/* LHC Diagnostics */}
+        {activeModule.id === 'lhc-accelerator' && <LhcDiagnostics />}
+
+        {/* Quantum Computing Diagnostics */}
+        {activeModule.id === 'quantum-computing' && <QuantumComputingDiagnostics />}
+
+        {/* Gravitational Lensing Diagnostics */}
+        {activeModule.id === 'gravitational-lensing' && <GravitationalLensingDiagnostics />}
+
+        {/* Fermions & Bosons Diagnostics */}
+        {activeModule.id === 'fermions-bosons' && <FermionsBosonsDiagnostics />}
 
         {/* Selected 3D Object Inspector (for prototype/other modules) */}
         {activeModule.id !== 'gravity-orbits' &&

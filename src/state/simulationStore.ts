@@ -8,9 +8,13 @@ import type { ParameterValue, ParameterValues } from '../simulation/types';
 import { useClassicalMechanicsStore } from './classicalMechanicsStore';
 import { useCosmologyStore } from './cosmologyStore';
 import { useElectromagnetismStore } from './electromagnetismStore';
+import { useGravitationalLensingStore } from './gravitationalLensingStore';
 import { useGravitationalWavesStore } from './gravitationalWavesStore';
 import { useGravityStore } from './gravityStore';
+import { useLhcStore } from './lhcStore';
+import { useParticleClassificationStore } from './particleClassificationStore';
 import { usePhysicsSandboxStore } from './physicsSandboxStore';
+import { useQuantumComputingStore } from './quantumComputingStore';
 import { useQuantumInfoStore } from './quantumInfoStore';
 import { useQuantumEntanglementStore } from './quantumEntanglementStore';
 import { useQuantumDensityStore } from './quantumDensityStore';
@@ -149,6 +153,14 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => ({
       useCosmologyStore.getState().resetCosmology();
     } else if (activeModuleId === 'physics-sandbox') {
       usePhysicsSandboxStore.getState().resetSandbox();
+    } else if (activeModuleId === 'lhc-accelerator') {
+      useLhcStore.getState().resetLhc();
+    } else if (activeModuleId === 'quantum-computing') {
+      useQuantumComputingStore.getState().resetQuantumComputing();
+    } else if (activeModuleId === 'gravitational-lensing') {
+      useGravitationalLensingStore.getState().resetLensing();
+    } else if (activeModuleId === 'fermions-bosons') {
+      useParticleClassificationStore.getState().resetParticleZoo();
     }
     set((state) => ({
       simulationTime: 0,

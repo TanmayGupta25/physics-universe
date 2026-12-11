@@ -40,8 +40,8 @@ describe('Black Hole Reference Calculations', () => {
 });
 
 describe('Simulation Module Registry', () => {
-  it('registers all 13 laboratory modules with honest status', () => {
-    expect(SIMULATION_MODULES).toHaveLength(13);
+  it('registers all 17 laboratory modules with honest status', () => {
+    expect(SIMULATION_MODULES).toHaveLength(17);
 
     const blackHole = getModuleById('black-holes-gr');
     expect(blackHole).toBeDefined();
@@ -52,7 +52,7 @@ describe('Simulation Module Registry', () => {
     const implementedCount = SIMULATION_MODULES.filter(
       (m) => m.status === 'implemented'
     ).length;
-    expect(implementedCount).toBe(12);
+    expect(implementedCount).toBe(16);
     expect(plannedCount).toBe(0);
   });
 

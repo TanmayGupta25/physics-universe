@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { ClassicalMechanicsWorkspace } from './components/ClassicalMechanicsWorkspace';
 import { CosmologyWorkspace } from './components/CosmologyWorkspace';
 import { ElectromagnetismWorkspace } from './components/ElectromagnetismWorkspace';
@@ -23,6 +24,33 @@ import { getModuleById } from './simulation/registry';
 import { useQuantumStore } from './state/quantumStore';
 import { useSimulationStore } from './state/simulationStore';
 
+const LhcWorkspace = lazy(() =>
+  import('./components/LhcWorkspace').then((m) => ({ default: m.LhcWorkspace })),
+);
+const QuantumComputingWorkspace = lazy(() =>
+  import('./components/QuantumComputingWorkspace').then((m) => ({
+    default: m.QuantumComputingWorkspace,
+  })),
+);
+const GravitationalLensingWorkspace = lazy(() =>
+  import('./components/GravitationalLensingWorkspace').then((m) => ({
+    default: m.GravitationalLensingWorkspace,
+  })),
+);
+const FermionsBosonsWorkspace = lazy(() =>
+  import('./components/FermionsBosonsWorkspace').then((m) => ({
+    default: m.FermionsBosonsWorkspace,
+  })),
+);
+
+function WorkspaceLoadingFallback() {
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-[#03050a] font-mono text-xs text-sky-300">
+      Loading laboratory module...
+    </div>
+  );
+}
+
 export function App() {
   const activeModuleId = useSimulationStore((s) => s.activeModuleId);
   const quantumExperimentId = useQuantumStore((s) => s.experimentId);
@@ -39,7 +67,23 @@ export function App() {
           aria-label="Visualization Workspace"
           className="relative flex min-w-0 flex-1 flex-col overflow-hidden"
         >
-          {activeModuleId === 'gravitational-waves' ? (
+          {activeModuleId === 'lhc-accelerator' ? (
+            <Suspense fallback={<WorkspaceLoadingFallback />}>
+              <LhcWorkspace />
+            </Suspense>
+          ) : activeModuleId === 'quantum-computing' ? (
+            <Suspense fallback={<WorkspaceLoadingFallback />}>
+              <QuantumComputingWorkspace />
+            </Suspense>
+          ) : activeModuleId === 'gravitational-lensing' ? (
+            <Suspense fallback={<WorkspaceLoadingFallback />}>
+              <GravitationalLensingWorkspace />
+            </Suspense>
+          ) : activeModuleId === 'fermions-bosons' ? (
+            <Suspense fallback={<WorkspaceLoadingFallback />}>
+              <FermionsBosonsWorkspace />
+            </Suspense>
+          ) : activeModuleId === 'gravitational-waves' ? (
             <GravitationalWavesWorkspace />
           ) : activeModuleId === 'cosmology' ? (
             <CosmologyWorkspace />
